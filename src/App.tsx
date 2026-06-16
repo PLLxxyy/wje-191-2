@@ -363,23 +363,9 @@ export default function App() {
               <span>{layer.name}</span>
             </div>
           ))}
-        </div>
 
-        <div className="region-panel">
-          <h3>地貌区域</h3>
-          {terrainRegions.map((r) => (
-            <button
-              key={r.id}
-              className={`region-btn ${activeRegion === r.id ? 'active' : ''}`}
-              onClick={() => switchRegion(r.id)}
-            >
-              {r.name}
-            </button>
-          ))}
-          {region && <div className="region-info">{region.description}</div>}
-        </div>
+          <div className="sidebar-divider" />
 
-        <div className="markers-panel">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
             <h3 style={{ margin: 0 }}>标注列表</h3>
             <span style={{ fontSize: '11px', color: '#64748b' }}>{markers.length} 个</span>
@@ -389,7 +375,7 @@ export default function App() {
               点击工具栏"添加标注"在地表放置标记
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '220px', overflowY: 'auto' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '260px', overflowY: 'auto' }}>
               {markers.map((marker, idx) => {
                 const { lat, lon } = getLatLon(region, marker.nx, marker.nz);
                 const elev = Math.round(marker.height * 8000);
@@ -520,6 +506,20 @@ export default function App() {
               })}
             </div>
           )}
+        </div>
+
+        <div className="region-panel">
+          <h3>地貌区域</h3>
+          {terrainRegions.map((r) => (
+            <button
+              key={r.id}
+              className={`region-btn ${activeRegion === r.id ? 'active' : ''}`}
+              onClick={() => switchRegion(r.id)}
+            >
+              {r.name}
+            </button>
+          ))}
+          {region && <div className="region-info">{region.description}</div>}
         </div>
 
         <div className="toolbar">
