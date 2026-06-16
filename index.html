@@ -227,6 +227,58 @@
         z-index: 20;
         display: none;
       }
+
+      .markers-panel {
+        position: absolute;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        border-radius: 12px;
+        padding: 14px;
+        pointer-events: auto;
+        color: #e2e8f0;
+        width: 320px;
+        max-width: calc(100vw - 480px);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+        z-index: 15;
+      }
+      .markers-panel h3 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #a5b4fc;
+        letter-spacing: 0.5px;
+      }
+      .marker-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: rgba(99, 102, 241, 0.06);
+        border: 1px solid rgba(99, 102, 241, 0.12);
+      }
+      .marker-item:hover {
+        background: rgba(99, 102, 241, 0.18);
+        border-color: rgba(99, 102, 241, 0.3);
+      }
+      .marker-item.focused {
+        background: rgba(34, 211, 238, 0.12);
+        border-color: rgba(34, 211, 238, 0.5);
+        box-shadow: 0 0 12px rgba(34, 211, 238, 0.15);
+      }
+
+      @media (max-width: 960px) {
+        .markers-panel {
+          top: auto;
+          bottom: 76px;
+          max-width: calc(100vw - 260px);
+        }
+      }
     </style>
   </head>
   <body>

@@ -131,6 +131,14 @@ export function getLatLon(
   };
 }
 
+export interface Marker {
+  id: string;
+  name: string;
+  nx: number;
+  nz: number;
+  height: number;
+}
+
 // Data layer generators
 export interface DataLayer {
   id: string;
@@ -139,6 +147,11 @@ export interface DataLayer {
 }
 
 export const dataLayers: DataLayer[] = [
+  {
+    id: 'markers',
+    name: '标注标记',
+    colorFn: () => null
+  },
   {
     id: 'contour',
     name: '等高线',
